@@ -84,4 +84,49 @@ public class Student {
 
         return result;
     }
+
+    /**
+     * Registers this student in a course.
+     *
+     * @param course the course to register
+     * @return true if registered, otherwise false
+     */
+    public boolean registerCourse(Course course) {
+
+        if (course == null) {
+            return false;
+        }
+
+        return course.registerStudent(this);
+    }
+
+    /**
+     * Drops a course and removes the student's scores.
+     *
+     * @param course the course to drop
+     * @return true if removed, otherwise false
+     */
+    public boolean dropCourse(Course course) {
+
+        if (course == null || !registeredCourses.contains(course)) {
+            return false;
+        }
+
+        int index = course.getRegisteredStudents().indexOf(this);
+
+        if (index < 0) {
+            return false;
+        }
+
+        registeredCourses.remove(course);
+        course.getRegisteredStudents().remove(index);
+
+        for (Assignment assignment : course.getAssignments()) {
+            assignment.getScores().remove(index);
+        }
+
+        course.getFinalScores().remove(index);
+
+        return true;
+    }
 }
