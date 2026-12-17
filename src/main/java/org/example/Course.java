@@ -150,4 +150,22 @@ public class Course {
 
         return results;
     }
+
+    /**
+     * Generates assignment scores and updates final grades.
+     */
+    public void generateScores() {
+
+        for (Assignment assignment : assignments) {
+            assignment.generateRandomScore();
+        }
+
+        int[] averages = calcStudentsAverage();
+
+        finalScores.clear();
+
+        for (int average : averages) {
+            finalScores.add(average);
+        }
+    }
 }
