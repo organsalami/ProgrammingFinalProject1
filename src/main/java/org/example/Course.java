@@ -22,6 +22,12 @@ public class Course {
     @Setter
     private List<Assignment> assignments;
 
+    @Setter
+    private List<Student> registeredStudents;
+
+    @Setter
+    private List<Integer> finalScores;
+
     /**
      * Creates a course with an automatic ID.
      *
@@ -40,18 +46,26 @@ public class Course {
         this.department = department;
 
         this.assignments = new ArrayList<>();
+        this.registeredStudents = new ArrayList<>();
+        this.finalScores = new ArrayList<>();
     }
 
     /**
-     * Adds an assignment to the course.
+     * Adds an assignment and creates score positions
+     * for students already registered.
      *
      * @param assignmentName the assignment name
      * @param weight the assignment weight
-     * @return true when the assignment is added
+     * @return true after adding the assignment
      */
     public boolean addAssignment(String assignmentName, double weight) {
 
         Assignment assignment = new Assignment(assignmentName, weight);
+
+        for (Student student : registeredStudents) {
+            assignment.getScores().add(null);
+        }
+
         assignments.add(assignment);
 
         return true;
@@ -83,5 +97,29 @@ public class Course {
         return courseId + " - " + courseName
                 + " - " + credits + " credits - "
                 + department.getDepartmentName();
+    }
+
+    /**
+     * Registers a student and adds score placeholders.
+     *
+     * @param student the student to register
+     * @return true if registered, false if already registered
+     */
+    public boolean registerStudent(Student student) {
+
+        if (student == null || registeredStudents.contains(student)) {
+            return false;
+        }
+
+        registeredStudents.add(student);
+        student.getRegisteredCourses().add(this);
+
+        for (Assignment assignment : assignments) {
+            assignment.getScores().add(null);
+        }
+
+        finalScores.add(null);
+
+        return true;
     }
 }
