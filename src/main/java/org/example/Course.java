@@ -1,0 +1,87 @@
+package org.example;
+
+import lombok.*;
+import java.util.ArrayList;
+import java.util.List;
+
+@Getter
+@Setter
+@EqualsAndHashCode
+public class Course {
+
+    private static int nextId = 1;
+
+    @EqualsAndHashCode.Include
+    @Setter
+    private final String courseId;
+
+    private String courseName;
+    private double credits;
+    private Department department;
+
+    @Setter
+    private List<Assignment> assignments;
+
+    /**
+     * Creates a course with an automatic ID.
+     *
+     * @param courseName the course name
+     * @param credits the number of credits
+     * @param department the course department
+     */
+    public Course(String courseName, double credits,
+                  Department department) {
+
+        this.courseId = "C-" + department.getDepartmentId()
+                + "-" + String.format("%02d", nextId++);
+
+        this.courseName = courseName;
+        this.credits = credits;
+        this.department = department;
+
+        this.assignments = new ArrayList<>();
+    }
+
+    /**
+     * Adds an assignment to the course.
+     *
+     * @param assignmentName the assignment name
+     * @param weight the assignment weight
+     * @return true when the assignment is added
+     */
+    public boolean addAssignment(String assignmentName, double weight) {
+
+        Assignment assignment = new Assignment(assignmentName, weight);
+        assignments.add(assignment);
+
+        return true;
+    }
+
+    /**
+     * Checks whether assignment weights total 100%.
+     *
+     * @return true if the total is 100
+     */
+    public boolean isAssignmentWeightValid() {
+
+        double total = 0;
+
+        for (Assignment assignment : assignments) {
+            total += assignment.getWeight();
+        }
+
+        return Math.abs(total - 100.0) < 0.000001;
+    }
+
+    /**
+     * Returns basic course information.
+     *
+     * @return the simplified course description
+     */
+    public String toSimplifiedString() {
+
+        return courseId + " - " + courseName
+                + " - " + credits + " credits - "
+                + department.getDepartmentName();
+    }
+}
