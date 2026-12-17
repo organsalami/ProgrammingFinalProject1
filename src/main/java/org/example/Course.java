@@ -168,4 +168,48 @@ public class Course {
             finalScores.add(average);
         }
     }
+
+    /**
+     * Displays student grades and assignment averages.
+     */
+    public void displayScores() {
+
+        System.out.println("Course: " + courseName
+                + " (" + courseId + ")");
+
+        System.out.printf("%-20s", "Student");
+
+        for (Assignment assignment : assignments) {
+            System.out.printf("%-16s", assignment.getAssignmentName());
+        }
+
+        System.out.printf("%-16s%n", "Final Score");
+
+        int[] averages = calcStudentsAverage();
+
+        for (int i = 0; i < registeredStudents.size(); i++) {
+
+            System.out.printf("%-20s",
+                    registeredStudents.get(i).getStudentName());
+
+            for (Assignment assignment : assignments) {
+
+                Integer score = assignment.getScores().get(i);
+
+                System.out.printf("%-16s",
+                        score == null ? "-" : score.toString());
+            }
+
+            System.out.printf("%-16d%n", averages[i]);
+        }
+
+        System.out.printf("%-20s", "Average");
+
+        for (Assignment assignment : assignments) {
+            System.out.printf("%-16.1f",
+                    assignment.calcAssignmentAvg());
+        }
+
+        System.out.println();
+    }
 }
