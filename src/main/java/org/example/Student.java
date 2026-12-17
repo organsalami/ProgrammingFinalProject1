@@ -1,34 +1,87 @@
+
 package org.example;
 
-import lombok.EqualsAndHashCode;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
+import java.util.ArrayList;
+import java.util.List;
 
+@Getter
+@Setter
+@EqualsAndHashCode
 public class Student {
-    @Getter
-    @EqualsAndHashCode
-    public class Student {
 
-        private static int nextId = 1;
+    private static int nextId = 1;
 
-        @EqualsAndHashCode.Include
-        private final String studentId;
+    @EqualsAndHashCode.Include
+    @Setter
+    private final String studentId;
 
-        private String studentName;
+    private String studentName;
+    private Gender gender;
+    private Address address;
+    private Department department;
 
-        @Setter
-        private Gender gender;
+    @Setter
+    private List<Course> registeredCourses;
 
-        @Setter
-        private Address address;
+    public enum Gender {
+        MALE, FEMALE
+    }
 
-        @Setter
-        private Department department;
+    /**
+     * Creates a student with an automatic ID.
+     *
+     * @param studentName the student name
+     * @param gender the student's gender
+     * @param address the student's address
+     * @param department the student's department
+     */
+    public Student(String studentName, Gender gender,
+                   Address address, Department department) {
 
-        private List<Course> registeredCourses;
+        this.studentId = String.format("S%06d", nextId++);
+        this.studentName = studentName;
+        this.gender = gender;
+        this.address = address;
+        this.department = department;
 
-        public enum Gender {
-            MALE, FEMALE
+        this.registeredCourses = new ArrayList<>();
+    }
+
+    /**
+     * Returns simplified student information.
+     *
+     * @return student ID, name, and department name
+     */
+    public String toSimplifiedString() {
+
+        String departmentName = department == null
+                ? "null"
+                : department.getDepartmentName();
+
+        return studentId + " - " + studentName
+                + " - " + departmentName;
+    }
+
+    /**
+     * Returns detailed student information.
+     *
+     * @return the student details and registered courses
+     */
+    @Override
+    public String toString() {
+
+        String result = "Student ID: " + studentId
+                + "\nName: " + studentName
+                + "\nGender: " + gender
+                + "\nAddress: " + address
+                + "\nDepartment: " + department
+                + "\nRegistered Courses:\n";
+
+        for (Course course : registeredCourses) {
+            result += course.toSimplifiedString() + "\n";
         }
+
+        return result;
     }
 }
