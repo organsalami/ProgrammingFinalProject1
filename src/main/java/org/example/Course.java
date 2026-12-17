@@ -122,4 +122,32 @@ public class Course {
 
         return true;
     }
+
+    /**
+     * Calculates every student's weighted final grade.
+     *
+     * @return an array of final grades
+     */
+    public int[] calcStudentsAverage() {
+
+        int[] results = new int[registeredStudents.size()];
+
+        for (int i = 0; i < registeredStudents.size(); i++) {
+
+            double total = 0;
+
+            for (Assignment assignment : assignments) {
+
+                Integer score = assignment.getScores().get(i);
+
+                if (score != null) {
+                    total += score * assignment.getWeight() / 100.0;
+                }
+            }
+
+            results[i] = (int) Math.round(total);
+        }
+
+        return results;
+    }
 }
