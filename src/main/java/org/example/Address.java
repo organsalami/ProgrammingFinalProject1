@@ -26,6 +26,18 @@ public class Address {
 
     private String postalCode;
 
+    /**
+     * Updates the postal code only if it is valid.
+     *
+     * @param postalCode the new postal code
+     */
+    public void setPostalCode(String postalCode) {
+
+        if (isPostalCodeValid(postalCode)) {
+            this.postalCode = postalCode.toUpperCase();
+        }
+    }
+
     public enum Province {
         AB, BC, MB, NB, NL, NS, ON, PE, QC, SK
     }

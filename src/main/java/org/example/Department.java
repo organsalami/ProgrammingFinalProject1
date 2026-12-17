@@ -11,7 +11,6 @@ import lombok.ToString;
 @Getter
 public class Department {
 private String departmentId;
-@Setter
 private String departmentName;
 private static int nextId = 1;
 
@@ -59,4 +58,17 @@ private static int nextId = 1;
             this.departmentName = null;
         }
     }
+
+    /**
+     * Updates the department name only if it is valid.
+     *
+     * @param departmentName the new department name
+     */
+    public void setDepartmentName(String departmentName) {
+
+        if (isDepartmentNameValid(departmentName)) {
+            this.departmentName = Util.toTitleCase(departmentName);
+        }
+    }
+
 }
