@@ -212,4 +212,30 @@ public class Course {
 
         System.out.println();
     }
+
+    /**
+     * Returns detailed course information.
+     *
+     * @return the course description and student information
+     */
+    @Override
+    public String toString() {
+
+        String result = toSimplifiedString() + "\nAssignments:\n";
+
+        for (Assignment assignment : assignments) {
+            result += assignment + "\n";
+        }
+
+        result += "Registered Students:\n";
+
+        for (Student student : registeredStudents) {
+            result += student.toSimplifiedString() + "\n";
+        }
+
+        result += "Assignment weights valid: "
+                + isAssignmentWeightValid();
+
+        return result;
+    }
 }
