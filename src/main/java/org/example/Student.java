@@ -4,6 +4,7 @@ package org.example;
 import lombok.*;
 import java.util.ArrayList;
 import java.util.List;
+import util.Util;
 
 @Getter
 @Setter
@@ -40,12 +41,21 @@ public class Student {
                    Address address, Department department) {
 
         this.studentId = String.format("S%06d", nextId++);
-        this.studentName = studentName;
+        this.studentName = Util.toTitleCase(studentName);
         this.gender = gender;
         this.address = address;
         this.department = department;
 
         this.registeredCourses = new ArrayList<>();
+    }
+
+    /**
+     * Updates the student's name in title case.
+     *
+     * @param studentName the new student name
+     */
+    public void setStudentName(String studentName) {
+        this.studentName = Util.toTitleCase(studentName);
     }
 
     /**

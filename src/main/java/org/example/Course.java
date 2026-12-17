@@ -3,6 +3,7 @@ package org.example;
 import lombok.*;
 import java.util.ArrayList;
 import java.util.List;
+import util.Util;
 
 @Getter
 @Setter
@@ -41,13 +42,22 @@ public class Course {
         this.courseId = "C-" + department.getDepartmentId()
                 + "-" + String.format("%02d", nextId++);
 
-        this.courseName = courseName;
+        this.courseName = Util.toTitleCase(courseName);
         this.credits = credits;
         this.department = department;
 
         this.assignments = new ArrayList<>();
         this.registeredStudents = new ArrayList<>();
         this.finalScores = new ArrayList<>();
+    }
+
+    /**
+     * Updates the course name in title case.
+     *
+     * @param courseName the new course name
+     */
+    public void setCourseName(String courseName) {
+        this.courseName = Util.toTitleCase(courseName);
     }
 
     /**

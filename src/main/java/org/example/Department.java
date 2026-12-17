@@ -1,5 +1,6 @@
 package org.example;
 
+import util.Util;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
@@ -50,7 +51,7 @@ private static int nextId = 1;
         if (isDepartmentNameValid(departmentName)) {
 
             this.departmentId = String.format("D%02d", nextId++);
-            this.departmentName = departmentName;
+            this.departmentName = Util.toTitleCase(departmentName);
 
         } else {
 
